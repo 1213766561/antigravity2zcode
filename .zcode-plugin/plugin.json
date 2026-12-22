@@ -1,0 +1,45 @@
+{
+  "name": "antigravity2zcode",
+  "version": "0.5.1",
+  "description": "The official Google Antigravity CLI (agy) in ZCode: its models in the model picker, and agy as tools for the agent.",
+  "description_i18n": {
+    "en": "The official Google Antigravity CLI (agy) in ZCode: its models in the model picker, and agy as tools for the agent.",
+    "zh-CN": "把官方 Google Antigravity CLI（agy）接进 ZCode：模型出现在模型选择器里，agy 也可以作为工具被 agent 调用。"
+  },
+  "author": {
+    "name": "Local developer"
+  },
+  "skills": "./skills",
+  "commands": "./commands",
+  "agents": "./agents",
+  "userConfig": {
+    "agyPath": {
+      "type": "string",
+      "default": "",
+      "description": "agy 可执行文件的路径；留空则自动查找（PATH，或 Windows 上的 %LOCALAPPDATA%\\agy\\bin\\agy.exe）。The agy executable; leave empty to find it automatically."
+    },
+    "bridgeMode": {
+      "type": "string",
+      "default": "plan",
+      "description": "模型选择器会话里 agy 的权限模式：plan（只读，默认）、accept-edits（可改文件）、auto、yolo（还需 allowYolo=1）。Permission mode of agy in model-picker sessions."
+    },
+    "allowYolo": {
+      "type": "string",
+      "default": "0",
+      "description": "设为 1 才允许 yolo 模式：agy 无需确认即可执行任意 shell 命令。Set to 1 to allow mode yolo, where agy runs any shell command without asking."
+    }
+  },
+  "mcpServers": {
+    "agy": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server.mjs"],
+      "env": {
+        "AGY_MCP_BIN": "${user_config.agyPath}",
+        "AGY_BRIDGE_MODE": "${user_config.bridgeMode}",
+        "AGY_MCP_ALLOW_YOLO": "${user_config.allowYolo}"
+      },
+      "timeoutMs": 1020000
+    }
+  }
+}
